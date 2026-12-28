@@ -1,27 +1,58 @@
 # Custom WordPress Development
 
-WordPress custom theme and plugin development, with a dedicated Next.js workspace for modern front-end applications.
+A GitHub-first development workspace for custom WordPress themes, plugins, and modern front-end applications.
 
-## Projects
+The repository root is the **Next.js application workspace**. The current front-end project is titled **Front-End Web Development**.
 
-| Project | Directory | Technology |
-| --- | --- | --- |
-| **Front-End Web Development** | [`front-end-web-development/`](front-end-web-development/) | Next.js, React, TypeScript, Tailwind CSS |
+## Technology stack
 
-## Front-End Web Development
+- Next.js 16.5.3 (App Router)
+- React 19.3.1
+- TypeScript
+- Tailwind CSS 4
+- ESLint
 
-The Next.js application lives in `front-end-web-development/`.
+## GitHub-first development
 
-### Run locally
+All project source and configuration are maintained directly in this repository. GitHub Actions installs dependencies and runs the automated quality checks; no local development environment is required for the repository workflow.
 
-```bash
-cd front-end-web-development
-npm install
-npm run dev
+On pushes to `main`, pull requests, and manual workflow dispatches, the CI workflow:
+
+1. Sets up Node.js 22.
+2. Generates the npm lockfile when it is missing or out of date.
+3. Commits lockfile updates to `main` when appropriate.
+4. Installs the locked dependencies with `npm ci`.
+5. Runs ESLint, TypeScript checks, and a production build.
+
+See [the GitHub Actions workflow](.github/workflows/nextjs-ci.yml) for the authoritative pipeline.
+
+## Repository structure
+
+```text
+custom-wp-development/
+├── .github/
+│   └── workflows/
+│       └── nextjs-ci.yml
+├── app/
+│   ├── globals.css
+│   ├── layout.tsx
+│   └── page.tsx
+├── public/
+├── AGENTS.md
+├── .gitignore
+├── .nvmrc
+├── eslint.config.mjs
+├── next-env.d.ts
+├── next.config.ts
+├── package.json
+├── postcss.config.mjs
+├── tsconfig.json
+└── README.md
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+## Project identity
 
-**Requirements:** Node.js 22.13.0 or newer and npm.
-
-See the [front-end project README](front-end-web-development/README.md) for project scripts and development notes.
+- Repository: `hasnatnadim/custom-wp-development`
+- Application display name: **Front-End Web Development**
+- npm package name: `custom-wp-development`
+- Application root: repository root

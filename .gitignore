@@ -5,14 +5,14 @@
 /.next/
 /out/
 
-# Production build
+# Production output
 /build
 /dist
 
-# Local deployment output
+# Deployment output
 /.vercel
 
-# Environment variables
+# Environment variables and secrets
 .env*
 !.env.example
 

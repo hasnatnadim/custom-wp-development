@@ -1,8 +1,8 @@
 {
-  "name": "front-end-web-development",
+  "name": "custom-wp-development",
   "version": "0.1.0",
   "private": true,
-  "description": "Front-End Web Development — Next.js application workspace",
+  "description": "Custom WordPress development and Front-End Web Development workspace",
   "engines": {
     "node": ">=22.13.0"
   },
