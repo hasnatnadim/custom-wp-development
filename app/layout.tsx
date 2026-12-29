@@ -31,5 +31,5 @@ export const metadata:Metadata={
 };
 export const viewport:Viewport={width:"device-width",initialScale:1,themeColor:"#101d35"};
 export default function RootLayout({children}:{children:React.ReactNode}){
- return <html lang="en"><body><SiteHeader/>{children}<SiteFooter/></body></html>;
+ return <html lang="en"><body><a className="skip-link" href="#main-content">Skip to main content</a><SiteHeader/>{children}<SiteFooter/></body></html>;
 }
