@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: nextjs-ci-${{ github.ref }}
@@ -44,8 +44,39 @@ jobs:
         with:
           node-version: 22
 
-      - name: Install dependencies in the hosted runner
-        run: npm install --no-audit --no-fund
+      - name: Generate or refresh npm lockfile
+        run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+
+      - name: Persist lockfile to main through GitHub API
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          LOCK_PATH="repos/$GITHUB_REPOSITORY/contents/package-lock.json"
+          REMOTE_SHA="$(gh api "$LOCK_PATH?ref=$GITHUB_REF_NAME" --jq '.sha' 2>/dev/null || true)"
+          REMOTE_HASH=""
+          if [ -n "$REMOTE_SHA" ]; then
+            REMOTE_HASH="$(gh api "$LOCK_PATH?ref=$GITHUB_REF_NAME" --jq '.content' | tr -d '\n' | base64 --decode | sha256sum | awk '{print $1}')"
+          fi
+          LOCAL_HASH="$(sha256sum package-lock.json | awk '{print $1}')"
+
+          if [ "$LOCAL_HASH" != "$REMOTE_HASH" ]; then
+            base64 --wrap=0 package-lock.json > "$RUNNER_TEMP/package-lock.base64"
+            jq -n \
+              --rawfile content "$RUNNER_TEMP/package-lock.base64" \
+              --arg message "chore: sync npm lockfile [skip ci]" \
+              --arg branch "$GITHUB_REF_NAME" \
+              --arg sha "$REMOTE_SHA" \
+              '{message:$message, branch:$branch, content:$content} + (if $sha == "" then {} else {sha:$sha} end)' \
+              > "$RUNNER_TEMP/package-lock-update.json"
+            gh api --method PUT "$LOCK_PATH" --input "$RUNNER_TEMP/package-lock-update.json"
+          else
+            echo "package-lock.json is already current."
+          fi
+
+      - name: Install locked dependencies in the hosted runner
+        run: npm ci --no-audit --no-fund
 
       - name: Run ESLint
         run: npm run lint

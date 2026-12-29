@@ -27,13 +27,13 @@ Each service, solution and formation workstream has a dedicated route generated 
 
 This project is maintained through GitHub. No local development environment is required for the intended workflow.
 
-The workflow in `.github/workflows/nextjs-ci.yml` downloads the source archive through GitHub's API (rather than cloning the repository), sets up Node.js 22, installs dependencies in the hosted runner, and runs:
+The workflow in `.github/workflows/nextjs-ci.yml` downloads the source archive through GitHub's API (rather than cloning the repository), sets up Node.js 22, generates or refreshes `package-lock.json`, persists lockfile changes to `main` through GitHub's Contents API, installs with `npm ci`, and runs:
 
 1. ESLint
 2. TypeScript validation
 3. A production Next.js build
 
-The archive approach is deliberate because this repository uses GitHub's SHA-256 object format, which is not compatible with the standard SHA-1 checkout flow used by the previous workflow.
+The archive approach is deliberate because this repository uses GitHub's SHA-256 object format, which is not compatible with the standard SHA-1 checkout flow used by the previous workflow. Lockfile-only commits use GitHub's `[skip ci]` marker to avoid a redundant build.
 
 ## Contact form status
 
