@@ -21,7 +21,7 @@ export const appIcons={
   solutions:faSitemap,
   formation:faScaleBalanced,
   insights:faMagnifyingGlass,
-  magnifyingGlass:faMagnifyingGlassChart,
+  magnifyingGlass:faMagnifyingGlass,
   faq:faCircleCheck,
   contact:faHeadset,
   platform:faChartLine,
