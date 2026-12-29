@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import {OfferingCard} from "@/components/offering-card";
+import {TiltCard} from "@/components/tilt-card";
 import {ScrollReveal} from "@/components/scroll-reveal";
 import {SectionHeading} from "@/components/section-heading";
 import {FaqList} from "@/components/faq-list";
@@ -41,11 +42,11 @@ export default function HomePage(){
 
   <section className="solutions-section section-pad"><div className="container">
    <ScrollReveal><SectionHeading eyebrow="SOLUTIONS THAT FIT" title="From first blueprint to a connected operation." description="Start where you are. We help bring the right people, technology and project decisions into one coordinated plan." light/></ScrollReveal>
-   <div className="solution-feature-grid">{solutions.slice(0,3).map((item,index)=><ScrollReveal key={item.slug} delay={index*90}><Link className="solution-feature-card" href={"/solutions/"+item.slug}>
+   <div className="solution-feature-grid">{solutions.map((item,index)=><ScrollReveal key={item.slug} delay={index*70}><TiltCard className="solution-feature-wrap"><Link className="solution-feature-card" href={"/solutions/"+item.slug}>
     <span className="solution-card-number">0{index+1}</span><span className="solution-card-arrow" aria-hidden="true">↗</span>
     <div className="solution-card-image"><Image src={item.image} alt={item.imageAlt} width={480} height={310} sizes="(max-width: 760px) 100vw, 30vw"/></div>
     <div><p className="eyebrow eyebrow-light">{item.eyebrow}</p><h3>{item.label}</h3><p>{item.summary}</p></div>
-   </Link></ScrollReveal>)}</div>
+   </Link></TiltCard></ScrollReveal>)}</div>
    <div className="section-link-row section-link-row--light"><span>02 — SOLUTIONS</span><Link className="text-link text-link-light" href="/solutions">Explore all solutions <span aria-hidden="true">↗</span></Link></div>
   </div></section>
 
