@@ -7,10 +7,10 @@ The canonical preview is https://sunny-fintech.vercel.app/. A multi-page FinTech
 ## Application
 
 - **Framework:** Next.js 16 App Router
-- **UI:** React and TypeScript
+- **UI:** React and TypeScript, with Font Awesome 7 Free Solid icons
 - **Styling:** Tailwind CSS 4 plus a responsive custom design system
-- **Motion:** native CSS transitions, IntersectionObserver reveals and pointer-driven 3D card tilt
-- **Media:** service-matched professional photography served from Unsplash, with descriptive alternatives and Next.js image optimization.
+- **Motion:** restrained CSS transitions and IntersectionObserver reveals; no 3D card effects
+- **Media:** service-matched professional photography from Unsplash, descriptive alternative text and Next.js image optimization; the old SVG illustration set has been removed.
 - **Navigation:** Home, About, Services, Solutions, Company Formation, News & Updates, FAQs and Contact Us
 
 ## Page catalogue
@@ -51,7 +51,7 @@ The website now includes provisional `/privacy-policy` and `/terms-of-use` pages
 
 ## Image sources
 
-The new photographic panels use images served by the Unsplash CDN. The Unsplash License permits free commercial and non-commercial use; attribution is appreciated. The website links to Unsplash in its project documentation.
+Service, solution and company-formation photography is served from the Unsplash CDN. Selected source examples include a free-to-use trading workstation photo and free-to-use data-centre and professional meeting photos. The Unsplash License permits broad reuse; please retain original image credits where available and replace any image before launch if the business requires an exclusive or owned media library.
 
 ## Important business scope notes
 
