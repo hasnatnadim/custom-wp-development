@@ -5,17 +5,6 @@ import {useEffect,useRef,useState} from "react";
 import {navigation} from "@/lib/site-data";
 import {AppIcon,getOfferingIcon,type AppIconName} from "@/components/app-icon";
 
-const topLevelIcons:Record<string,AppIconName>={
-  "/":"home",
-  "/about":"about",
-  "/services":"services",
-  "/solutions":"solutions",
-  "/company-formation":"formation",
-  "/news-updates":"insights",
-  "/faqs":"faq",
-  "/contact-us":"contact"
-};
-
 function iconForLink(href:string):AppIconName{
   if(href==="/about"||href.startsWith("/about/"))return "about";
   if(href==="/news-updates"||href.startsWith("/news-updates/"))return "insights";
