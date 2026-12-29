@@ -18,7 +18,7 @@ export async function generateMetadata({params}:RouteProps):Promise<Metadata>{
     title:article.title,
     description:article.summary,
     alternates:{canonical},
-    openGraph:{type:"article",title:article.title,description:article.summary,url:canonical,siteName:"Sunny Fintech"}
+    openGraph:{type:"article",title:article.title,description:article.summary,url:canonical,siteName:"Sunny Fintech",images:[{url:"/opengraph-image",width:1200,height:630,alt:"Sunny Fintech — Forex Brokerage Technology and Consultancy"}]}
   };
 }
 
