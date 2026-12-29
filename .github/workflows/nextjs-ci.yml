@@ -97,6 +97,7 @@ jobs:
         run: |
           python3 - <<'PY'
           from html.parser import HTMLParser
+          from html import unescape
           from urllib.request import Request, urlopen
           from urllib.error import HTTPError, URLError
 
@@ -191,7 +192,8 @@ jobs:
                               problems.append(f"{parser.images_without_alt} images lack alt text")
                           if parser.canonical.rstrip("/") != url.rstrip("/"):
                               problems.append(f"canonical mismatch: {parser.canonical}")
-                          if route == "/" and any(label not in body for label in expected_navigation):
+                          normalized_body = unescape(body)
+                          if route == "/" and any(label not in normalized_body for label in expected_navigation):
                               problems.append("one or more global navigation labels are missing")
                       print(f"{status} {route} | title={title!r} | h1={heading!r} | nav-links={parser.nav_links} | images={parser.image_count} | canonical={parser.canonical!r} | checks={problems or 'OK'}")
                       if status != 200 or problems:
@@ -203,4 +205,5 @@ jobs:
           print(f"\nChecked {len(routes) - 2} site pages plus sitemap.xml and robots.txt; {len(failed)} failures.")
           if failed:
               print("Failed checks: " + " | ".join(failed))
+              raise SystemExit(1)
           PY
