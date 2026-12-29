@@ -1,6 +1,6 @@
 import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
 import {
-  faArrowRight,faArrowUpRightFromSquare,faBars,faBuilding,faBuildingColumns,
+  faArrowRight,faArrowUpRightFromSquare,faBars,faBuilding,faBuildingColumns,faMagnifyingGlassChart,
   faChartLine,faCheck,faChevronDown,faCircleCheck,faClipboardCheck,faCode,
   faCreditCard,faFileLines,faGlobe,faHandshake,faHeadset,faHouse,faLaptop,
   faListCheck,faLock,faMagnifyingGlass,faMobileScreenButton,faNetworkWired,
@@ -21,6 +21,7 @@ export const appIcons={
   solutions:faSitemap,
   formation:faScaleBalanced,
   insights:faMagnifyingGlass,
+  magnifyingGlass:faMagnifyingGlassChart,
   faq:faCircleCheck,
   contact:faHeadset,
   platform:faChartLine,
