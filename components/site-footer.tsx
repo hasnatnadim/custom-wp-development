@@ -1,0 +1,8 @@
+import Link from "next/link";
+import {navigation,services,solutions,companyFormation,site} from "@/lib/site-data";
+export function SiteFooter(){return <footer className="site-footer"><div className="footer-top">
+ <div className="footer-brand-column"><Link className="brand brand--footer" href="/"><span className="brand-mark" aria-hidden="true"><span>F</span><span>B</span><span>T</span></span><span className="brand-copy"><strong>FOREX BROKER</strong><small>TECHNOLOGY</small></span></Link><p>Technology planning, integration and consultation for the business behind every trade.</p><Link className="footer-contact-link" href="/contact-us">Discuss a project <span aria-hidden="true">↗</span></Link></div>
+ <div className="footer-links-group"><h3>Explore</h3>{navigation.filter(x=>!x.children).map(x=><Link href={x.href} key={x.href}>{x.label}</Link>)}<Link href="/about/about-us">About Us</Link><Link href="/about/why-choose-us">Why Choose Us</Link></div>
+ <div className="footer-links-group"><h3>Services</h3>{services.map(x=><Link href={"/services/"+x.slug} key={x.slug}>{x.label}</Link>)}</div>
+ <div className="footer-links-group"><h3>Solutions</h3>{solutions.map(x=><Link href={"/solutions/"+x.slug} key={x.slug}>{x.label}</Link>)}<Link href="/company-formation">Company Formation</Link>{companyFormation.slice(0,2).map(x=><Link href={"/company-formation/"+x.slug} key={x.slug}>{x.label}</Link>)}</div>
+ </div><div className="footer-bottom"><span>© {new Date().getFullYear()} {site.name}. All rights reserved.</span><span className="footer-disclaimer">Technology and consultancy presentation only. No investment advice or trading services.</span><Link href="/contact-us">Contact <span aria-hidden="true">↗</span></Link></div></footer>;}

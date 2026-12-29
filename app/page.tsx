@@ -1,127 +1,76 @@
-const capabilities = [
-  {
-    number: "01",
-    title: "Next.js App Router",
-    description:
-      "A modern routing foundation with layouts, nested routes, and server-first rendering.",
-    tag: "FRAMEWORK",
-  },
-  {
-    number: "02",
-    title: "TypeScript",
-    description:
-      "Typed components and safer application code from the first commit.",
-    tag: "LANGUAGE",
-  },
-  {
-    number: "03",
-    title: "Tailwind CSS 4",
-    description:
-      "A utility-first styling system configured through the official PostCSS plugin.",
-    tag: "STYLING",
-  },
-  {
-    number: "04",
-    title: "ESLint",
-    description:
-      "Next.js-aware code quality checks, including Core Web Vitals and TypeScript rules.",
-    tag: "QUALITY",
-  },
-];
+import Image from "next/image";
+import Link from "next/link";
+import {OfferingCard} from "@/components/offering-card";
+import {ScrollReveal} from "@/components/scroll-reveal";
+import {SectionHeading} from "@/components/section-heading";
+import {FaqList} from "@/components/faq-list";
+import {services,solutions,companyFormation,insights} from "@/lib/site-data";
 
-export default function Home() {
-  return (
-    <main className="site-shell" id="top">
-      <header className="topbar">
-        <a className="brand" href="#top" aria-label="Front-End Web Development home">
-          <span className="brand-mark" aria-hidden="true">
-            FE
-          </span>
-          <span>Front-End Web Development</span>
-        </a>
+export default function HomePage(){
+ return <main>
+  <section className="hero-section" aria-labelledby="hero-title">
+   <div className="hero-grid-lines" aria-hidden="true"/>
+   <div className="hero-container container">
+    <div className="hero-content">
+     <p className="eyebrow eyebrow-light"><span className="eyebrow-pulse"/> FOREX BROKERAGE TECHNOLOGY & CONSULTING</p>
+     <h1 id="hero-title">The technology behind your <span>next move.</span></h1>
+     <p className="hero-lead">Build, connect and evolve your brokerage with a technology partner focused on the systems, integrations and operational journeys behind the business.</p>
+     <div className="hero-actions"><Link className="button button-primary" href="/contact-us">Plan your next move <span aria-hidden="true">↗</span></Link><Link className="button button-ghost" href="/services">Explore our services <span aria-hidden="true">→</span></Link></div>
+     <div className="hero-proof"><div className="proof-line"/><p>Platform strategy <span>·</span> Connectivity <span>·</span> Operations <span>·</span> Consultation</p></div>
+    </div>
+    <div className="hero-visual">
+     <div className="visual-orbit orbit-a"/><div className="visual-orbit orbit-b"/>
+     <Image className="hero-art-image" src="/media/hero-brokerage-stack.svg" alt="Illustrated broker technology ecosystem with trading platform, connected services and market analytics" width={880} height={740} priority sizes="(max-width: 900px) 90vw, 48vw"/>
+     <div className="hero-float-card float-card-top"><span className="float-dot"/><span><strong>Connected stack</strong><small>One coordinated roadmap</small></span></div>
+     <div className="hero-float-card float-card-bottom"><span className="float-symbol">↗</span><span><strong>Designed to scale</strong><small>Built around your operations</small></span></div>
+    </div>
+   </div>
+   <div className="hero-bottom container"><span>01 / DISCOVER</span><span className="hero-bottom-rule"/><span>FROM CONCEPT TO CONNECTED OPERATIONS</span></div>
+  </section>
 
-        <a
-          className="topbar-link"
-          href="https://github.com/hasnatnadim/custom-wp-development"
-          target="_blank"
-          rel="noreferrer"
-        >
-          View repository <span aria-hidden="true">↗</span>
-        </a>
-      </header>
+  <section className="intro-band section-pad"><div className="container intro-grid">
+   <ScrollReveal><p className="eyebrow">MORE THAN SOFTWARE</p><h2>Every part of your brokerage should work <span>as one.</span></h2></ScrollReveal>
+   <ScrollReveal delay={100}><p className="intro-copy">A platform on its own is not a complete brokerage. It takes considered technology choices, well-planned integrations and clear operating responsibilities to create a business that can move forward with confidence.</p><Link className="text-link" href="/about/about-us">Get to know us <span aria-hidden="true">↗</span></Link></ScrollReveal>
+  </div></section>
 
-      <section className="hero" aria-labelledby="hero-title">
-        <div className="hero-copy">
-          <p className="eyebrow">
-            <span className="status-dot" />
-            DEVELOPMENT WORKSPACE
-          </p>
+  <section className="services-section section-pad" id="services"><div className="container">
+   <ScrollReveal><SectionHeading eyebrow="WHAT WE DO" title="The essential technology, thoughtfully connected." description="Choose a focused service or bring the right workstreams together around your brokerage goals."/></ScrollReveal>
+   <div className="offerings-grid">{services.map((item,index)=><ScrollReveal key={item.slug} delay={index*70}><OfferingCard item={item} index={index} basePath="/services"/></ScrollReveal>)}</div>
+   <div className="section-link-row"><span>01 — SERVICES</span><Link className="text-link" href="/services">View all services <span aria-hidden="true">↗</span></Link></div>
+  </div></section>
 
-          <h1 id="hero-title">
-            Build the web.
-            <br />
-            <span>Thoughtfully.</span>
-          </h1>
+  <section className="solutions-section section-pad"><div className="container">
+   <ScrollReveal><SectionHeading eyebrow="SOLUTIONS THAT FIT" title="From first blueprint to a connected operation." description="Start where you are. We help bring the right people, technology and project decisions into one coordinated plan." light/></ScrollReveal>
+   <div className="solution-feature-grid">{solutions.slice(0,3).map((item,index)=><ScrollReveal key={item.slug} delay={index*90}><Link className="solution-feature-card" href={"/solutions/"+item.slug}>
+    <span className="solution-card-number">0{index+1}</span><span className="solution-card-arrow" aria-hidden="true">↗</span>
+    <div className="solution-card-image"><Image src={item.image} alt={item.imageAlt} width={480} height={310} sizes="(max-width: 760px) 100vw, 30vw"/></div>
+    <div><p className="eyebrow eyebrow-light">{item.eyebrow}</p><h3>{item.label}</h3><p>{item.summary}</p></div>
+   </Link></ScrollReveal>)}</div>
+   <div className="section-link-row section-link-row--light"><span>02 — SOLUTIONS</span><Link className="text-link text-link-light" href="/solutions">Explore all solutions <span aria-hidden="true">↗</span></Link></div>
+  </div></section>
 
-          <p className="hero-description">
-            A clean, modern foundation for building fast, accessible, and
-            maintainable front-end experiences.
-          </p>
+  <section className="approach-section section-pad"><div className="container approach-layout">
+   <ScrollReveal className="approach-intro"><p className="eyebrow">HOW WE WORK</p><h2>Clarity first.<br/><span>Execution next.</span></h2><p>Good technology projects begin with the right questions. Our process keeps decisions visible, dependencies understood and the work aligned with your business.</p><Link className="text-link" href="/about/why-choose-us">Why work with us <span aria-hidden="true">↗</span></Link></ScrollReveal>
+   <div className="approach-steps">{[["01","Discover","Understand your business model, current systems and the outcome you want."],["02","Architect","Map providers, technology, integrations, responsibilities and delivery sequence."],["03","Implement","Coordinate configuration, development, vendor work and meaningful testing."],["04","Handover","Document the setup, access, support routes and next operational steps."]].map(([number,title,description],index)=><ScrollReveal key={number} delay={index*75}><div className="approach-step"><span className="step-number">{number}</span><div><h3>{title}</h3><p>{description}</p></div><span className="step-arrow" aria-hidden="true">↗</span></div></ScrollReveal>)}</div>
+  </div></section>
 
-          <div className="hero-actions">
-            <a className="button button-primary" href="https://nextjs.org/docs" target="_blank" rel="noreferrer">
-              Explore Next.js docs <span aria-hidden="true">↗</span>
-            </a>
-            <a className="button button-secondary" href="#stack">
-              Explore the stack <span aria-hidden="true">↓</span>
-            </a>
-          </div>
-        </div>
+  <section className="formation-section"><div className="container formation-panel">
+   <div className="formation-copy"><p className="eyebrow eyebrow-light">CORPORATE FOUNDATIONS</p><h2>Build the business foundation with the right specialists beside you.</h2><p>Company structure, regulatory permissions, banking and technology are connected decisions. We help coordinate the project and the questions that need qualified professional input.</p><Link className="button button-primary" href="/company-formation">Explore company formation <span aria-hidden="true">↗</span></Link></div>
+   <div className="formation-art"><Image src="/media/company-formation.svg" alt="Illustration of company structure and international business documentation" width={560} height={440} sizes="(max-width: 760px) 90vw, 40vw"/></div>
+   <div className="formation-index-list">{companyFormation.map((item,index)=><Link href={"/company-formation/"+item.slug} key={item.slug}><span>0{index+1}</span>{item.label}<span aria-hidden="true">↗</span></Link>)}</div>
+  </div></section>
 
-        <div className="hero-art" aria-hidden="true">
-          <div className="art-orbit orbit-one" />
-          <div className="art-orbit orbit-two" />
-          <div className="art-core">
-            <span className="art-core-label">FE</span>
-            <span className="art-core-caption">FRONT END</span>
-          </div>
-          <span className="art-chip chip-next">NEXT.JS</span>
-          <span className="art-chip chip-react">REACT</span>
-          <span className="art-chip chip-ts">TS</span>
-          <span className="art-chip chip-css">CSS</span>
-        </div>
-      </section>
+  <section className="insights-section section-pad"><div className="container">
+   <ScrollReveal><SectionHeading eyebrow="THINK AHEAD" title="Useful perspectives for better decisions." description="Straightforward reading to help you frame the questions before committing to a system or provider."/></ScrollReveal>
+   <div className="insights-grid">{insights.map((item,index)=><ScrollReveal delay={index*75} key={item.title}><article className="insight-card"><div className="insight-topline"><span>{item.category}</span><span>{item.read}</span></div><h3>{item.title}</h3><p>{item.summary}</p><Link className="text-link" href={item.href}>Read perspective <span aria-hidden="true">↗</span></Link></article></ScrollReveal>)}</div>
+   <div className="section-link-row"><span>03 — INSIGHTS</span><Link className="text-link" href="/news-updates">View news & updates <span aria-hidden="true">↗</span></Link></div>
+  </div></section>
 
-      <section className="stack-section" id="stack" aria-labelledby="stack-title">
-        <div className="section-heading">
-          <div>
-            <p className="eyebrow">THE FOUNDATION</p>
-            <h2 id="stack-title">A focused development stack.</h2>
-          </div>
-          <p className="section-note">
-            Everything needed to start building, already organised in one
-            dedicated project.
-          </p>
-        </div>
+  <section className="faq-preview-section section-pad"><div className="container faq-preview-grid">
+   <ScrollReveal><p className="eyebrow">GOOD TO KNOW</p><h2>Questions worth asking <span>before you start.</span></h2><p className="faq-preview-copy">Understand what technology support covers, how providers fit together and where independent professional advice is essential.</p><Link className="text-link" href="/faqs">Browse all FAQs <span aria-hidden="true">↗</span></Link></ScrollReveal>
+   <ScrollReveal delay={120}><FaqList limit={4}/></ScrollReveal>
+  </div></section>
 
-        <div className="capability-grid">
-          {capabilities.map((capability) => (
-            <article className="capability-card" key={capability.number}>
-              <div className="card-topline">
-                <span className="card-number">{capability.number}</span>
-                <span className="card-tag">{capability.tag}</span>
-              </div>
-              <h3>{capability.title}</h3>
-              <p>{capability.description}</p>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <footer className="footer">
-        <span>Front-End Web Development</span>
-        <span>Next.js 16 · React · TypeScript · Tailwind CSS</span>
-      </footer>
-    </main>
-  );
+  <section className="closing-cta"><div className="container closing-cta-inner"><div><p className="eyebrow eyebrow-light">YOUR NEXT STEP STARTS HERE</p><h2>Let's make your next technology decision a clearer one.</h2></div><Link className="button button-primary" href="/contact-us">Start a conversation <span aria-hidden="true">↗</span></Link></div></section>
+ </main>;
 }

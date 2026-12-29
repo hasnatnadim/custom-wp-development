@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: nextjs-ci-${{ github.ref }}
@@ -18,35 +18,34 @@ jobs:
   build:
     name: Install, lint, typecheck and build
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
 
     steps:
-      - name: Check out repository
-        uses: actions/checkout@v4
-        with:
-          ref: ${{ github.ref }}
+      # This repository uses GitHub's SHA-256 object format. Downloading the
+      # source archive avoids the SHA-1-only git clone path in actions/checkout.
+      - name: Download source archive from GitHub
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/repository-source"
+          curl --retry 3 --fail --location --silent --show-error \
+            --header "Accept: application/vnd.github+json" \
+            --header "Authorization: Bearer $GH_TOKEN" \
+            "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/zipball/$GITHUB_SHA" \
+            --output "$RUNNER_TEMP/repository-source.zip"
+          unzip -q "$RUNNER_TEMP/repository-source.zip" -d "$RUNNER_TEMP/repository-source"
+          SOURCE_DIR="$(find "$RUNNER_TEMP/repository-source" -mindepth 1 -maxdepth 1 -type d -print -quit)"
+          test -n "$SOURCE_DIR"
+          cp -a "$SOURCE_DIR/." "$GITHUB_WORKSPACE/"
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 22
 
-      - name: Generate or refresh npm lockfile
-        run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
-
-      - name: Commit lockfile changes on main
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-        run: |
-          if ! git diff --quiet -- package-lock.json; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add package-lock.json
-            git commit -m "chore: generate or update npm lockfile"
-            git push
-          fi
-
-      - name: Install locked dependencies
-        run: npm ci --no-audit --no-fund
+      - name: Install dependencies in the hosted runner
+        run: npm install --no-audit --no-fund
 
       - name: Run ESLint
         run: npm run lint

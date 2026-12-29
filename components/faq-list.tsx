@@ -1,0 +1,2 @@
+import {faqs} from "@/lib/site-data";
+export function FaqList({limit}:{limit?:number}){const items=typeof limit==="number"?faqs.slice(0,limit):faqs;return <div className="faq-list">{items.map((item,index)=><details className="faq-item" key={item.question} open={index===0&&!limit}><summary><span>{item.question}</span><span className="faq-plus" aria-hidden="true">+</span></summary><p>{item.answer}</p></details>)}</div>;}

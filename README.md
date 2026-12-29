@@ -1,58 +1,64 @@
-# Custom WordPress Development
+# Forex Broker Technology
 
-A GitHub-first development workspace for custom WordPress themes, plugins, and modern front-end applications.
+**Technology for the business behind every trade.**
 
-The repository root is the **Next.js application workspace**. The current front-end project is titled **Front-End Web Development**.
+A multi-page FinTech consultancy website for brokerage technology, implementation planning and business setup coordination. The application runs from the root of this repository.
 
-## Technology stack
+## Application
 
-- Next.js 16.5.3 (App Router)
-- React 19.3.1
-- TypeScript
-- Tailwind CSS 4
-- ESLint
+- **Framework:** Next.js 16 App Router
+- **UI:** React and TypeScript
+- **Styling:** Tailwind CSS 4 plus a responsive custom design system
+- **Motion:** native CSS transitions, IntersectionObserver reveals and pointer-driven 3D card tilt
+- **Media:** locally stored original SVG illustrations in `public/media/`
+- **Navigation:** Home, About, Services, Solutions, Company Formation, News & Updates, FAQs and Contact Us
 
-## GitHub-first development
+## Page catalogue
 
-All project source and configuration are maintained directly in this repository. GitHub Actions installs dependencies and runs the automated quality checks; no local development environment is required for the repository workflow.
+- **About:** About Us, Why Choose Us
+- **Services:** Trading Platform Setup; White Label & Grey Label; Forex CRM & Client Portal; Liquidity & Bridge Integration; Broker Websites & Mobile Apps
+- **Solutions:** Turnkey Brokerage Launch; Back Office & Operations; Payments, KYC & Onboarding; Risk & Dealing Technology; IB, Affiliate & Copy Trading
+- **Company Formation:** Jurisdiction & Structure Planning; Company Incorporation; Licensing & Regulatory Support; Banking & PSP Readiness; Corporate & Compliance Documents
+- **Other pages:** News & Updates, FAQs and Contact Us
 
-On pushes to `main`, pull requests, and manual workflow dispatches, the CI workflow:
+Each service, solution and formation workstream has a dedicated route generated from the central catalogue in `lib/site-data.ts`.
 
-1. Sets up Node.js 22.
-2. Generates the npm lockfile when it is missing or out of date.
-3. Commits lockfile updates to `main` when appropriate.
-4. Installs the locked dependencies with `npm ci`.
-5. Runs ESLint, TypeScript checks, and a production build.
+## GitHub-first development and CI
 
-See [the GitHub Actions workflow](.github/workflows/nextjs-ci.yml) for the authoritative pipeline.
+This project is maintained through GitHub. No local development environment is required for the intended workflow.
+
+The workflow in `.github/workflows/nextjs-ci.yml` downloads the source archive through GitHub's API (rather than cloning the repository), sets up Node.js 22, installs dependencies in the hosted runner, and runs:
+
+1. ESLint
+2. TypeScript validation
+3. A production Next.js build
+
+The archive approach is deliberate because this repository uses GitHub's SHA-256 object format, which is not compatible with the standard SHA-1 checkout flow used by the previous workflow.
+
+## Contact form status
+
+The Contact Us page currently provides a browser-side consultation brief builder. It copies the enquiry to the visitor's clipboard; it does **not** send email, store submissions or connect to a CRM. A secure server-side form endpoint and privacy/consent implementation are required before accepting live enquiries.
+
+## Important business scope notes
+
+Service content is an editable website draft based on broad brokerage-technology categories. The public `forexbrokertech.biz` reference site could not be independently retrieved during content research, so this copy should be checked against the business's approved service catalogue before launch.
+
+Company formation, licensing, tax, regulatory, banking and payment-provider decisions are jurisdiction- and provider-specific. This website describes project coordination only, not legal, tax, regulatory or investment advice. No licence, bank account, PSP approval or other third-party outcome is promised.
 
 ## Repository structure
 
 ```text
 custom-wp-development/
-├── .github/
-│   └── workflows/
-│       └── nextjs-ci.yml
+├── .github/workflows/nextjs-ci.yml
 ├── app/
+│   ├── [...slug]/page.tsx
 │   ├── globals.css
 │   ├── layout.tsx
 │   └── page.tsx
-├── public/
+├── components/
+├── lib/site-data.ts
+├── public/media/
 ├── AGENTS.md
-├── .gitignore
-├── .nvmrc
-├── eslint.config.mjs
-├── next-env.d.ts
-├── next.config.ts
 ├── package.json
-├── postcss.config.mjs
-├── tsconfig.json
 └── README.md
 ```
-
-## Project identity
-
-- Repository: `hasnatnadim/custom-wp-development`
-- Application display name: **Front-End Web Development**
-- npm package name: `custom-wp-development`
-- Application root: repository root
