@@ -42,6 +42,6 @@ export default async function ContentPage({params}:RouteProps){
    {page.disclaimer?<div className="container"><p className="disclaimer-note">{page.disclaimer}</p></div>:null}
    {offering?<section className="section-pad related-section"><div className="container"><ScrollReveal><SectionHeading eyebrow="RELATED WORKSTREAMS" title="Explore the wider picture." description="Other parts of the technology and operating model may need to be considered alongside this work."/></ScrollReveal><div className="offerings-grid">{offerList.filter(x=>x.slug!==offering.slug).slice(0,3).map((item,index)=><ScrollReveal key={item.slug} delay={index*60}><OfferingCard item={item} index={index} basePath={basePath}/></ScrollReveal>)}</div></div></section>:null}
   </>:null}
-  <section className="closing-cta"><div className="container closing-cta-inner"><div><p className="eyebrow eyebrow-light">LET'S TALK THROUGH THE DETAILS</p><h2>Make the next decision with a clearer picture.</h2></div><Link className="button button-primary" href="/contact-us">Start a conversation <span aria-hidden="true">↗</span></Link></div></section>
+  <section className="closing-cta"><div className="container closing-cta-inner"><div><p className="eyebrow eyebrow-light">LET&apos;S TALK THROUGH THE DETAILS</p><h2>Make the next decision with a clearer picture.</h2></div><Link className="button button-primary" href="/contact-us">Start a conversation <span aria-hidden="true">↗</span></Link></div></section>
  </main>;
 }

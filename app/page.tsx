@@ -71,6 +71,6 @@ export default function HomePage(){
    <ScrollReveal delay={120}><FaqList limit={4}/></ScrollReveal>
   </div></section>
 
-  <section className="closing-cta"><div className="container closing-cta-inner"><div><p className="eyebrow eyebrow-light">YOUR NEXT STEP STARTS HERE</p><h2>Let's make your next technology decision a clearer one.</h2></div><Link className="button button-primary" href="/contact-us">Start a conversation <span aria-hidden="true">↗</span></Link></div></section>
+  <section className="closing-cta"><div className="container closing-cta-inner"><div><p className="eyebrow eyebrow-light">YOUR NEXT STEP STARTS HERE</p><h2>Let&apos;s make your next technology decision a clearer one.</h2></div><Link className="button button-primary" href="/contact-us">Start a conversation <span aria-hidden="true">↗</span></Link></div></section>
  </main>;
 }
