@@ -209,6 +209,35 @@ jobs:
                   print(f"ERROR {route} | {error}")
                   failed.append(route + ": " + str(error))
 
+          # Confirm each curated Unsplash source is a real, reachable image.
+          photo_ids = [
+              "photo-1551288049-bebda4e38f71",
+              "photo-1517245386807-bb43f82c33c4",
+              "photo-1552664730-d307ca884978",
+              "photo-1558494949-ef010cbdcc31",
+              "photo-1498050108023-c5249f4df085",
+              "photo-1497366811353-6870744d04b2",
+              "photo-1556742049-0cfed4f6a45d",
+              "photo-1460925895917-afdab827c52f",
+              "photo-1758518730151-cf64fddb4f0a",
+              "photo-1450101499163-c8848c66ca85",
+              "photo-1454165804606-c3d57bc86b40",
+              "photo-1521791136064-7986c2920216",
+          ]
+          for photo_id in photo_ids:
+              photo_url = f"https://images.unsplash.com/{photo_id}?auto=format&fit=crop&w=96&q=60"
+              try:
+                  request = Request(photo_url, headers={"User-Agent": "SunnyFintechPreviewSmokeTest/1.0"})
+                  with urlopen(request, timeout=25) as response:
+                      content_type = response.headers.get("Content-Type", "")
+                      valid_image = content_type.startswith("image/") and len(response.read(16)) > 0
+                      print(f"{response.status} Unsplash {photo_id} | content-type={content_type!r} | valid-image={valid_image}")
+                      if response.status != 200 or not valid_image:
+                          failed.append("Unsplash image unavailable: " + photo_id)
+              except (HTTPError, URLError, TimeoutError, OSError) as error:
+                  print(f"ERROR Unsplash {photo_id} | {error}")
+                  failed.append("Unsplash image unavailable: " + photo_id + ": " + str(error))
+
           # Validate the generated Open Graph image as a real PNG asset.
           try:
               request = Request(origin + "/opengraph-image", headers={"User-Agent": "SunnyFintechPreviewSmokeTest/1.0"})
@@ -243,7 +272,7 @@ jobs:
               print(f"ERROR /api/contact | {error}")
               failed.append("/api/contact: " + str(error))
 
-          print(f"\nChecked {len(routes) - 2} site pages plus sitemap.xml and robots.txt, Open Graph image and contact validation; {len(failed)} failures.")
+          print(f"\nChecked {len(routes) - 2} site pages plus sitemap.xml and robots.txt, all curated photography sources, Open Graph image and contact validation; {len(failed)} failures.")
           if failed:
               print("Failed checks: " + " | ".join(failed))
               raise SystemExit(1)
