@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import {useState,type FormEvent} from "react";
 
 export function ConsultationForm(){
@@ -45,7 +46,7 @@ export function ConsultationForm(){
    <label className="form-field-full"><span>Tell us about your project *</span><textarea name="message" rows={5} minLength={20} maxLength={5000} required placeholder="Your current setup, target markets, timeline and the decision you need help with..."/></label>
   </div>
   <label className="form-honeypot" aria-hidden="true">Leave this field empty<input name="website" tabIndex={-1} autoComplete="off"/></label>
-  <label className="form-checkbox"><input name="consent" type="checkbox" required/><span>I agree that Sunny Fintech may use these details to review and respond to this enquiry. I will not include passwords, account credentials or confidential client records. Read the <a href="/privacy-policy">Privacy Notice</a>.</span></label>
+  <label className="form-checkbox"><input name="consent" type="checkbox" required/><span>I agree that Sunny Fintech may use these details to review and respond to this enquiry. I will not include passwords, account credentials or confidential client records. Read the <Link href="/privacy-policy">Privacy Notice</Link>.</span></label>
   <div className="form-submit-row"><button className="button button-primary" type="submit" disabled={submitting}>{submitting?"Sending enquiry…":"Send enquiry"} <span aria-hidden="true">↗</span></button><p>Your details are sent securely to the Sunny Fintech enquiry address configured by the site owner. Please share only information relevant to your project.</p></div>
   {sent?<p className="form-feedback" role="status">Thank you. Your enquiry has been sent successfully. The Sunny Fintech team can now review your project details.</p>:null}
   {error?<p className="form-error" role="alert">{error}</p>:null}
