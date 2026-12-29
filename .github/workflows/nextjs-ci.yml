@@ -54,10 +54,12 @@ jobs:
         run: |
           set -euo pipefail
           LOCK_PATH="repos/$GITHUB_REPOSITORY/contents/package-lock.json"
-          REMOTE_SHA="$(gh api "$LOCK_PATH?ref=$GITHUB_REF_NAME" --jq '.sha' 2>/dev/null || true)"
+          REMOTE_RESPONSE="$(gh api "$LOCK_PATH?ref=$GITHUB_REF_NAME" 2>/dev/null || true)"
+          REMOTE_SHA="$(printf '%s' "$REMOTE_RESPONSE" | jq -r '.sha // empty' 2>/dev/null || true)"
+          REMOTE_CONTENT="$(printf '%s' "$REMOTE_RESPONSE" | jq -r '.content // empty' 2>/dev/null || true)"
           REMOTE_HASH=""
-          if [ -n "$REMOTE_SHA" ]; then
-            REMOTE_HASH="$(gh api "$LOCK_PATH?ref=$GITHUB_REF_NAME" --jq '.content' | tr -d '\n' | base64 --decode | sha256sum | awk '{print $1}')"
+          if [ -n "$REMOTE_CONTENT" ]; then
+            REMOTE_HASH="$(printf '%s' "$REMOTE_CONTENT" | tr -d '\n' | base64 --decode | sha256sum | awk '{print $1}')"
           fi
           LOCAL_HASH="$(sha256sum package-lock.json | awk '{print $1}')"
 
