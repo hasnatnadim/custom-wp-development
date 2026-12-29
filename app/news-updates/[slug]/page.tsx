@@ -37,7 +37,7 @@ export default async function EditorialArticlePage({params}:RouteProps){
     mainEntityOfPage:"https://sunny-fintech.vercel.app/news-updates/"+article.slug
   };
 
-  return <main className="article-page">
+  return <main id="main-content" className="article-page">
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(structuredData)}}/>
     <section className="article-hero">
       <div className="container">
