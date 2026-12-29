@@ -11,7 +11,7 @@ import {getAllPageSlugs,getPageContent,getOfferingPage,services,solutions,compan
 type RouteProps={params:Promise<{slug:string[]}>};
 export function generateStaticParams(){return getAllPageSlugs().map(slug=>({slug}));}
 export async function generateMetadata({params}:RouteProps):Promise<Metadata>{
- const {slug}=await params;const page=getPageContent(slug.join("/"));if(!page)return {};
+ const {slug}=await params;const path=slug.join("/");const page=getPageContent(path);if(!page)return {};
  return {title:page.title,description:page.description,alternates:{canonical:"/"+path},openGraph:{title:page.title,description:page.description,url:"/"+path,siteName:"Sunny Fintech"}};
 }
 export default async function ContentPage({params}:RouteProps){
