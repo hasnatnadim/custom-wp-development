@@ -199,9 +199,11 @@ export const faqs = [
 ];
 
 export const insights = [
-  {category:"BROKERAGE STRATEGY",title:"What belongs in a modern brokerage technology stack?",summary:"A practical map of the platform, CRM, liquidity, payments and operational layers that need to work together.",href:"/services/trading-platform-setup",read:"6 MIN READ"},
-  {category:"PLATFORM MODELS",title:"White label or grey label: what should a founder compare?",summary:"Look beyond the launch timeline and review control, vendor dependencies, commercial terms and exit routes.",href:"/services/white-label-grey-label",read:"5 MIN READ"},
-  {category:"OPERATIONS",title:"Five questions to ask before connecting a liquidity bridge",summary:"Coverage, mappings, execution workflows, monitoring and operational ownership all deserve a place in the brief.",href:"/services/liquidity-bridge-integration",read:"7 MIN READ"}
+  {slug:"choosing-a-trading-platform",category:"BROKERAGE STRATEGY",title:"Choosing a trading platform: questions to settle before the demo",summary:"A platform decision is easier to evaluate when product scope, operations, access and integration needs are written down first.",href:"/news-updates/choosing-a-trading-platform",read:"6 MIN READ"},
+  {slug:"brokerage-technology-stack",category:"SYSTEM ARCHITECTURE",title:"The brokerage technology stack: make the connections visible",summary:"A practical way to map platforms, client journeys, connectivity and operations before separate systems become separate problems.",href:"/news-updates/brokerage-technology-stack",read:"7 MIN READ"},
+  {slug:"white-label-grey-label-comparison",category:"PLATFORM MODELS",title:"White label or grey label: compare control before convenience",summary:"Look beyond the launch timeline and examine access, data, brand ownership, provider dependencies and exit arrangements.",href:"/news-updates/white-label-grey-label-comparison",read:"5 MIN READ"},
+  {slug:"crm-kyc-payment-integration-checklist",category:"CLIENT OPERATIONS",title:"CRM, KYC and payments: a practical integration checklist",summary:"Define client statuses, provider responsibilities, data handling and reconciliation before connecting onboarding services.",href:"/news-updates/crm-kyc-payment-integration-checklist",read:"6 MIN READ"},
+  {slug:"liquidity-bridge-integration-planning",category:"EXECUTION CONNECTIVITY",title:"Liquidity and bridge integration: what belongs in the project brief?",summary:"Capture coverage, connectivity, symbol mapping, routing expectations and operational ownership before provider comparison.",href:"/news-updates/liquidity-bridge-integration-planning",read:"7 MIN READ"}
 ];
 
 const categoryPages: Record<string,PageContent> = {
