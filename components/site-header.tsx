@@ -32,7 +32,7 @@ export function SiteHeader(){
  return <header className={"site-header "+(pathname==="/" ?"site-header--home":"site-header--interior")}>
   <div className="header-inner">
    <Link className="brand" href="/" aria-label="Sunny Fintech home" onClick={()=>{setMenuOpen(false);setExpanded(null);}}>
-    <span className="brand-mark" aria-hidden="true"><span>S</span><span>F</span></span>
+    <span className="brand-mark"><svg viewBox="0 0 44 44" aria-hidden="true" focusable="false"><circle cx="22" cy="17" r="5" fill="#ef8a3c"/><path d="M22 5v4M10 10l3 3M34 10l-3 3M6 20h4M34 20h4" fill="none" stroke="#ffad6e" strokeWidth="2" strokeLinecap="round"/><path d="M9 30a13 13 0 0 1 26 0" fill="none" stroke="#ef8a3c" strokeWidth="3" strokeLinecap="round"/><path d="M6 31h32M13 37h18" fill="none" stroke="#fff" strokeWidth="2.2" strokeLinecap="round"/></svg></span>
     <span className="brand-copy"><strong>SUNNY</strong><small>FINTECH</small></span>
    </Link>
    <button className={"mobile-menu-toggle "+(menuOpen?"is-open":"")} type="button" aria-label={menuOpen?"Close navigation menu":"Open navigation menu"} aria-expanded={menuOpen} onClick={()=>setMenuOpen(value=>!value)}><span/><span/></button>
