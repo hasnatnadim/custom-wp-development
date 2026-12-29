@@ -95,6 +95,7 @@ jobs:
         env:
           PREVIEW_ORIGIN: https://sunny-fintech.vercel.app
         run: |
+          echo "Checking the full Sunny Fintech route catalogue, share image and enquiry validation endpoint."
           python3 - <<'PY'
           from html.parser import HTMLParser
           from html import unescape
