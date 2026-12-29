@@ -89,7 +89,7 @@ jobs:
       - name: Create production build
         run: npm run build
 
-      - name: Smoke-test live Sunny Fintech preview routes
+      - name: Smoke-test all Sunny Fintech preview routes
         if: success() && github.ref == 'refs/heads/main'
         continue-on-error: true
         env:
@@ -102,46 +102,70 @@ jobs:
 
           origin = "https://sunny-fintech.vercel.app"
           routes = [
-              "/", "/about/about-us", "/about/why-choose-us",
-              "/services", "/services/trading-platform-setup",
-              "/solutions", "/solutions/turnkey-brokerage-launch",
-              "/company-formation", "/company-formation/company-incorporation",
+              "/",
+              "/about", "/about/about-us", "/about/why-choose-us",
+              "/services",
+              "/services/trading-platform-setup",
+              "/services/white-label-grey-label",
+              "/services/forex-crm-client-portal",
+              "/services/liquidity-bridge-integration",
+              "/services/broker-websites-mobile-apps",
+              "/solutions",
+              "/solutions/turnkey-brokerage-launch",
+              "/solutions/brokerage-back-office",
+              "/solutions/payments-kyc-onboarding",
+              "/solutions/risk-dealing-technology",
+              "/solutions/ib-affiliate-copy-trading",
+              "/company-formation",
+              "/company-formation/jurisdiction-structure-planning",
+              "/company-formation/company-incorporation",
+              "/company-formation/licensing-regulatory-support",
+              "/company-formation/banking-psp-readiness",
+              "/company-formation/corporate-compliance-documents",
               "/news-updates", "/faqs", "/contact-us",
               "/sitemap.xml", "/robots.txt",
+          ]
+          expected_navigation = [
+              "Home", "About", "Services", "Solutions",
+              "Company Formation", "News & Updates", "FAQs", "Contact Us"
           ]
 
           class PageParser(HTMLParser):
               def __init__(self):
                   super().__init__()
-                  self.title = False
-                  self.h1 = False
-                  self.current = None
+                  self.in_title = False
+                  self.in_h1 = False
                   self.title_text = []
                   self.h1_text = []
+                  self.h1_count = 0
                   self.nav_links = 0
                   self.image_count = 0
                   self.images_without_alt = 0
+                  self.canonical = ""
               def handle_starttag(self, tag, attrs):
                   attrs = dict(attrs)
                   if tag == "title":
-                      self.title = True
+                      self.in_title = True
                   if tag == "h1":
-                      self.h1 = True
+                      self.in_h1 = True
+                      self.h1_count += 1
                   if tag == "a" and attrs.get("href", "").startswith("/"):
                       self.nav_links += 1
                   if tag == "img":
                       self.image_count += 1
                       if not attrs.get("alt"):
                           self.images_without_alt += 1
+                  if tag == "link" and "canonical" in attrs.get("rel", "").split():
+                      self.canonical = attrs.get("href", "")
               def handle_endtag(self, tag):
                   if tag == "title":
-                      self.title = False
+                      self.in_title = False
                   if tag == "h1":
-                      self.h1 = False
+                      self.in_h1 = False
               def handle_data(self, data):
-                  if self.title:
+                  if self.in_title:
                       self.title_text.append(data.strip())
-                  if self.h1:
+                  if self.in_h1:
                       self.h1_text.append(data.strip())
 
           failed = []
@@ -151,20 +175,32 @@ jobs:
                   request = Request(url, headers={"User-Agent": "SunnyFintechPreviewSmokeTest/1.0"})
                   with urlopen(request, timeout=25) as response:
                       body = response.read(2_500_000).decode("utf-8", "replace")
+                      status = response.status
                       parser = PageParser()
                       if route not in ("/sitemap.xml", "/robots.txt"):
                           parser.feed(body)
-                      status = response.status
-                      title = " ".join(parser.title_text).strip()[:90]
-                      heading = " ".join(parser.h1_text).strip()[:90]
-                      print(f"{status} {route} | title={title!r} | h1={heading!r} | nav-links={parser.nav_links} | images={parser.image_count} | images-without-alt={parser.images_without_alt}")
-                      if status != 200:
-                          failed.append(route)
+                      title = " ".join(parser.title_text).strip()[:100]
+                      heading = " ".join(parser.h1_text).strip()[:100]
+                      problems = []
+                      if route not in ("/sitemap.xml", "/robots.txt"):
+                          if "Sunny Fintech" not in title:
+                              problems.append("missing Sunny Fintech page title")
+                          if parser.h1_count != 1:
+                              problems.append(f"expected one H1, found {parser.h1_count}")
+                          if parser.images_without_alt:
+                              problems.append(f"{parser.images_without_alt} images lack alt text")
+                          if parser.canonical.rstrip("/") != url.rstrip("/"):
+                              problems.append(f"canonical mismatch: {parser.canonical}")
+                          if route == "/" and any(label not in body for label in expected_navigation):
+                              problems.append("one or more global navigation labels are missing")
+                      print(f"{status} {route} | title={title!r} | h1={heading!r} | nav-links={parser.nav_links} | images={parser.image_count} | canonical={parser.canonical!r} | checks={problems or 'OK'}")
+                      if status != 200 or problems:
+                          failed.append(route + (": " + "; ".join(problems) if problems else ""))
               except (HTTPError, URLError, TimeoutError, OSError) as error:
                   print(f"ERROR {route} | {error}")
-                  failed.append(route)
+                  failed.append(route + ": " + str(error))
 
-          print(f"\nChecked {len(routes)} preview URLs; {len(failed)} failed.")
+          print(f"\nChecked {len(routes) - 2} site pages plus sitemap.xml and robots.txt; {len(failed)} failures.")
           if failed:
-              print("Failed routes: " + ", ".join(failed))
+              print("Failed checks: " + " | ".join(failed))
           PY
