@@ -35,9 +35,19 @@ The workflow in `.github/workflows/nextjs-ci.yml` downloads the source archive t
 
 The archive approach is deliberate because this repository uses GitHub's SHA-256 object format, which is not compatible with the standard SHA-1 checkout flow used by the previous workflow. Lockfile-only commits use GitHub's `[skip ci]` marker to avoid a redundant build.
 
-## Contact form status
+## Contact form delivery
 
-The Contact Us page currently provides a browser-side consultation brief builder. It copies the enquiry to the visitor's clipboard; it does **not** send email, store submissions or connect to a CRM. A secure server-side form endpoint and privacy/consent implementation are required before accepting live enquiries.
+The Contact Us form now posts to `/api/contact` and sends an enquiry email through the Resend API. No third-party npm package is required. Configure these Vercel Project Environment Variables before accepting live enquiries:
+
+- `RESEND_API_KEY` — Resend API key (keep this secret; never use a `NEXT_PUBLIC_` prefix).
+- `CONTACT_INBOX` — the real Sunny Fintech inbox that should receive enquiries.
+- `CONTACT_FROM` — a sender identity verified in the Resend account, for example `Sunny Fintech <enquiries@your-verified-domain>`.
+
+Add the variables to the Vercel project for **Production** and **Preview**, then redeploy. The endpoint validates fields, bounds input sizes, checks the required consent flag, uses a hidden honeypot field, escapes HTML email content and returns an explicit setup error when mail credentials are missing. It does not persist enquiry data in a database or claim that an email was sent when the provider is not configured. Add a durable rate-limit or CAPTCHA service before a high-volume public launch, and publish a privacy notice approved by the business owner.
+
+## Image sources
+
+The new photographic panels use images served by the Unsplash CDN. The Unsplash License permits free commercial and non-commercial use; attribution is appreciated. The website links to Unsplash in its project documentation.
 
 ## Important business scope notes
 
