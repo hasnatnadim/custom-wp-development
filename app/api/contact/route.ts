@@ -30,7 +30,11 @@ export async function POST(request:Request){
 
   let payload:Record<string,unknown>;
   try{
-    const value=await request.json();
+    const rawBody=await request.text();
+    if(new TextEncoder().encode(rawBody).byteLength>12000){
+      return NextResponse.json({error:"Your enquiry is too large. Please shorten the project description."},{status:413});
+    }
+    const value:unknown=JSON.parse(rawBody);
     if(!value||typeof value!=="object"||Array.isArray(value))throw new Error("Invalid request");
     payload=value as Record<string,unknown>;
   }catch{
