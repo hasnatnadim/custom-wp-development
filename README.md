@@ -10,7 +10,7 @@ The canonical preview is https://sunny-fintech.vercel.app/. A multi-page FinTech
 - **UI:** React and TypeScript
 - **Styling:** Tailwind CSS 4 plus a responsive custom design system
 - **Motion:** native CSS transitions, IntersectionObserver reveals and pointer-driven 3D card tilt
-- **Media:** locally stored original SVG illustrations in `public/media/`
+- **Media:** service-matched professional photography served from Unsplash, with descriptive alternatives and Next.js image optimization.
 - **Navigation:** Home, About, Services, Solutions, Company Formation, News & Updates, FAQs and Contact Us
 
 ## Page catalogue
