@@ -258,3 +258,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .footer-legal-links a{color:#ffad6e;font-size:8px}
 @media(max-width:900px){.legal-layout{grid-template-columns:1fr;gap:35px}.legal-main{max-width:none}.legal-aside{position:static}}
 @media(max-width:700px){.legal-section{grid-template-columns:25px 1fr;gap:12px}.legal-section h2{font-size:20px}.footer-legal-links{flex-wrap:wrap;gap:12px}}
+
+
+/* Keyboard navigation */
+.skip-link{position:fixed;z-index:120;top:12px;left:12px;padding:12px 16px;transform:translateY(-160%);border:1px solid rgba(255,255,255,.3);border-radius:3px;background:#fff;color:var(--navy);box-shadow:0 8px 24px rgba(0,0,0,.18);font-size:12px;font-weight:800;transition:transform .18s ease}
+.skip-link:focus{transform:translateY(0);outline:3px solid var(--orange);outline-offset:3px}
