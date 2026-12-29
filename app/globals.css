@@ -285,3 +285,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
  .page-hero-visual img{width:74%;max-height:210px;padding:10px}
  .page-hero-visual::after{top:12px;left:13px;font-size:6px}
 }
+
+
+/* Sunny Fintech sunrise brand symbol */
+.brand-mark{letter-spacing:0}
+.brand-mark>svg{display:block;width:74%;height:74%;overflow:visible}
