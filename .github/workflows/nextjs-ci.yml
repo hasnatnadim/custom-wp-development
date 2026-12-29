@@ -125,6 +125,7 @@ jobs:
               "/company-formation/banking-psp-readiness",
               "/company-formation/corporate-compliance-documents",
               "/news-updates", "/faqs", "/contact-us",
+              "/privacy-policy", "/terms-of-use",
               "/news-updates/choosing-a-trading-platform",
               "/news-updates/brokerage-technology-stack",
               "/news-updates/white-label-grey-label-comparison",
