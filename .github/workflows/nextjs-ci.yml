@@ -98,6 +98,7 @@ jobs:
           python3 - <<'PY'
           from html.parser import HTMLParser
           from html import unescape
+          import json
           from urllib.request import Request, urlopen
           from urllib.error import HTTPError, URLError
 
@@ -124,6 +125,11 @@ jobs:
               "/company-formation/banking-psp-readiness",
               "/company-formation/corporate-compliance-documents",
               "/news-updates", "/faqs", "/contact-us",
+              "/news-updates/choosing-a-trading-platform",
+              "/news-updates/brokerage-technology-stack",
+              "/news-updates/white-label-grey-label-comparison",
+              "/news-updates/crm-kyc-payment-integration-checklist",
+              "/news-updates/liquidity-bridge-integration-planning",
               "/sitemap.xml", "/robots.txt",
           ]
           expected_navigation = [
@@ -202,7 +208,41 @@ jobs:
                   print(f"ERROR {route} | {error}")
                   failed.append(route + ": " + str(error))
 
-          print(f"\nChecked {len(routes) - 2} site pages plus sitemap.xml and robots.txt; {len(failed)} failures.")
+          # Validate the generated Open Graph image as a real PNG asset.
+          try:
+              request = Request(origin + "/opengraph-image", headers={"User-Agent": "SunnyFintechPreviewSmokeTest/1.0"})
+              with urlopen(request, timeout=25) as response:
+                  content_type = response.headers.get("Content-Type", "")
+                  is_png = response.read(8) == b"\\x89PNG\\r\\n\\x1a\\n"
+                  print(f"{response.status} /opengraph-image | content-type={content_type!r} | png-signature={is_png}")
+                  if response.status != 200 or "image/png" not in content_type or not is_png:
+                      failed.append("/opengraph-image: expected a valid PNG response")
+          except (HTTPError, URLError, TimeoutError, OSError) as error:
+              print(f"ERROR /opengraph-image | {error}")
+              failed.append("/opengraph-image: " + str(error))
+
+          # An intentionally invalid form request must be rejected before any mail is sent.
+          try:
+              request = Request(
+                  origin + "/api/contact",
+                  data=json.dumps({}).encode("utf-8"),
+                  headers={"Content-Type": "application/json", "User-Agent": "SunnyFintechPreviewSmokeTest/1.0"},
+                  method="POST"
+              )
+              try:
+                  with urlopen(request, timeout=25) as response:
+                      print(f"{response.status} /api/contact | validation response")
+                      if response.status != 400:
+                          failed.append("/api/contact: invalid payload was not rejected")
+              except HTTPError as error:
+                  print(f"{error.code} /api/contact | validation gate")
+                  if error.code != 400:
+                      failed.append("/api/contact: expected 400 validation response, received " + str(error.code))
+          except (URLError, TimeoutError, OSError) as error:
+              print(f"ERROR /api/contact | {error}")
+              failed.append("/api/contact: " + str(error))
+
+          print(f"\nChecked {len(routes) - 2} site pages plus sitemap.xml and robots.txt, Open Graph image and contact validation; {len(failed)} failures.")
           if failed:
               print("Failed checks: " + " | ".join(failed))
               raise SystemExit(1)
