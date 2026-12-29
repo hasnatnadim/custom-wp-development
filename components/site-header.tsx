@@ -119,7 +119,7 @@ export function SiteHeader(){
           </div>;
         })}
       </nav>
-      <Link className="header-cta" href="/contact-us">Book a consultation <AppIcon name="arrowUpRightFromSquare"/></Link>
+      <Link className="header-cta" href="/contact-us">Book a consultation <AppIcon name="external"/></Link>
     </div>
   </header>;
 }
