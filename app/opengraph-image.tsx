@@ -21,7 +21,7 @@ export default function OpenGraphImage(){
       </div>
       <div style={{display:"flex",flexDirection:"column",gap:22,maxWidth:900}}>
         <div style={{fontSize:17,fontWeight:700,letterSpacing:5,color:"#ffad6e"}}>FOREX BROKERAGE TECHNOLOGY &amp; CONSULTANCY</div>
-        <div style={{fontSize:68,lineHeight:1.04,fontWeight:700,letterSpacing:-3}}>Technology for the<br/>business behind every trade.</div>
+        <div style={{display:"flex",flexDirection:"column",fontSize:68,lineHeight:1.04,fontWeight:700,letterSpacing:-3}}>Technology for the<br/>business behind every trade.</div>
         <div style={{fontSize:22,color:"rgba(255,255,255,.72)"}}>Strategy · Integration · Operations · Consultation</div>
       </div>
       <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",borderTop:"1px solid rgba(255,255,255,.22)",paddingTop:22,fontSize:14,color:"rgba(255,255,255,.55)"}}>
