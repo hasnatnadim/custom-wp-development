@@ -3,22 +3,23 @@ import Link from "next/link";
 import {usePathname} from "next/navigation";
 import {useEffect,useRef,useState} from "react";
 import {navigation} from "@/lib/site-data";
-import {AppIcon,getOfferingIcon,type AppIconName} from "@/components/app-icon";
+import {AppIcon,getOfferingIcon} from "@/components/app-icon";
 
-function iconForLink(href:string):AppIconName{
-  if(href==="/about"||href.startsWith("/about/"))return "about";
-  if(href==="/news-updates"||href.startsWith("/news-updates/"))return "insights";
-  if(href==="/faqs")return "faq";
-  if(href==="/contact-us")return "contact";
+function iconForLink(href:string){
+  if(href==="/about"||href.startsWith("/about/"))return "about" as const;
+  if(href==="/news-updates"||href.startsWith("/news-updates/"))return "insights" as const;
+  if(href==="/faqs")return "faq" as const;
+  if(href==="/contact-us")return "contact" as const;
   const slug=href.split("/").filter(Boolean).at(-1);
-  return slug?getOfferingIcon(slug):"services";
+  return slug?getOfferingIcon(slug):"services" as const;
 }
 
 export function SiteHeader(){
   const pathname=usePathname();
   const rootRef=useRef<HTMLElement>(null);
-  const [menuOpen,setMenuOpen]=useState(false);
-  const [expanded,setExpanded]=useState<string|null>(null);
+  const [openMenuPath,setOpenMenuPath]=useState<string|null>(null);
+  const [expandedItem,setExpandedItem]=useState<{path:string;label:string}|null>(null);
+  const menuOpen=openMenuPath===pathname;
 
   useEffect(()=>{
     let frame=0;
@@ -41,21 +42,16 @@ export function SiteHeader(){
   },[]);
 
   useEffect(()=>{
-    setMenuOpen(false);
-    setExpanded(null);
-  },[pathname]);
-
-  useEffect(()=>{
     const closeOnEscape=(event:KeyboardEvent)=>{
       if(event.key==="Escape"){
-        setMenuOpen(false);
-        setExpanded(null);
+        setOpenMenuPath(null);
+        setExpandedItem(null);
       }
     };
     const closeOnOutside=(event:PointerEvent)=>{
       if(rootRef.current&&!rootRef.current.contains(event.target as Node)){
-        setMenuOpen(false);
-        setExpanded(null);
+        setOpenMenuPath(null);
+        setExpandedItem(null);
       }
     };
     document.addEventListener("keydown",closeOnEscape);
@@ -73,7 +69,7 @@ export function SiteHeader(){
         <span className="brand-copy"><strong>SUNNY</strong><small>FINTECH</small></span>
       </Link>
 
-      <button className={"mobile-menu-toggle "+(menuOpen?"is-open":"")} type="button" aria-label={menuOpen?"Close navigation menu":"Open navigation menu"} aria-expanded={menuOpen} aria-controls="primary-navigation" onClick={()=>{setMenuOpen(value=>!value);setExpanded(null);}}>
+      <button className={"mobile-menu-toggle "+(menuOpen?"is-open":"")} type="button" aria-label={menuOpen?"Close navigation menu":"Open navigation menu"} aria-expanded={menuOpen} aria-controls="primary-navigation" onClick={()=>{setOpenMenuPath(menuOpen?null:pathname);setExpandedItem(null);}}>
         <AppIcon name={menuOpen?"close":"menu"}/>
         <span>{menuOpen?"Close":"Menu"}</span>
       </button>
@@ -81,24 +77,24 @@ export function SiteHeader(){
       <nav id="primary-navigation" className={"primary-nav "+(menuOpen?"is-open":"")} aria-label="Main navigation">
         {navigation.map(item=>{
           const active=item.href==="/"?pathname==="/":pathname===item.href||pathname.startsWith(item.href+"/");
-          const isExpanded=expanded===item.label;
+          const isExpanded=expandedItem?.path===pathname&&expandedItem.label===item.label;
           const panelId="nav-panel-"+item.href.replaceAll("/","-").replace(/^-+/,"");
           return <div className={"nav-item "+(item.children?"has-dropdown ":"")+(active?"is-active":"")} key={item.href}>
             <div className="nav-item-main">
-              <Link className="nav-link" href={item.href} aria-current={active?"page":undefined}>
+              <Link className="nav-link" href={item.href} aria-current={active?"page":undefined} onClick={()=>{setOpenMenuPath(null);setExpandedItem(null);}}>
                 {item.label}
               </Link>
-              {item.children?<button className="nav-dropdown-toggle" type="button" aria-label={"Toggle "+item.label+" menu"} aria-expanded={isExpanded} aria-controls={panelId} onClick={()=>setExpanded(current=>current===item.label?null:item.label)}>
+              {item.children?<button className="nav-dropdown-toggle" type="button" aria-label={"Toggle "+item.label+" menu"} aria-expanded={isExpanded} aria-controls={panelId} onClick={()=>setExpandedItem(current=>current?.path===pathname&&current.label===item.label?null:{path:pathname,label:item.label})}>
                 <AppIcon name="chevronDown"/>
               </button>:null}
             </div>
             {item.children?<div id={panelId} className={"dropdown-panel "+(isExpanded?"is-open":"")} aria-label={item.label+" menu"}>
               <div className="dropdown-panel-head">
                 <div><span className="dropdown-kicker">EXPLORE</span><strong>{item.label}</strong></div>
-                <Link className="dropdown-overview" href={item.href}>View overview <AppIcon name="arrowRight"/></Link>
+                <Link className="dropdown-overview" href={item.href} onClick={()=>{setOpenMenuPath(null);setExpandedItem(null);}}>View overview <AppIcon name="arrowRight"/></Link>
               </div>
               <div className="dropdown-grid">
-                {item.children.map(child=><Link className="dropdown-link" href={child.href} key={child.href}>
+                {item.children.map(child=><Link className="dropdown-link" href={child.href} key={child.href} onClick={()=>{setOpenMenuPath(null);setExpandedItem(null);}}>
                   <span className="dropdown-link-icon"><AppIcon name={iconForLink(child.href)}/></span>
                   <span className="dropdown-link-copy"><strong>{child.label}</strong><small>Explore this workstream</small></span>
                   <AppIcon name="arrowRight" className="dropdown-arrow"/>
@@ -108,7 +104,7 @@ export function SiteHeader(){
           </div>;
         })}
       </nav>
-      <Link className="header-cta" href="/contact-us">Book a consultation <AppIcon name="external"/></Link>
+      <Link className="header-cta" href="/contact-us" onClick={()=>{setOpenMenuPath(null);setExpandedItem(null);}}>Book a consultation <AppIcon name="external"/></Link>
     </div>
   </header>;
 }
