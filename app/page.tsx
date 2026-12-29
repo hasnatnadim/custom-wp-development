@@ -8,7 +8,7 @@ import {FaqList} from "@/components/faq-list";
 import {services,solutions,companyFormation,insights} from "@/lib/site-data";
 
 export default function HomePage(){
- return <main>
+ return <main id="main-content">
   <section className="hero-section" aria-labelledby="hero-title">
    <div className="hero-grid-lines" aria-hidden="true"/>
    <div className="hero-container container">
