@@ -20,8 +20,19 @@ export default function HomePage(){
      <div className="hero-proof"><div className="proof-line"/><p>Platform strategy <span>·</span> Connectivity <span>·</span> Operations <span>·</span> Consultation</p></div>
     </div>
     <div className="hero-visual">
-     <div className="visual-orbit orbit-a"/><div className="visual-orbit orbit-b"/>
-     <Image className="hero-art-image" src="/media/hero-brokerage-stack.svg" alt="Illustrated broker technology ecosystem with trading platform, connected services and market analytics" width={880} height={740} priority sizes="(max-width: 900px) 90vw, 48vw"/>
+     <div className="hero-photo-frame" role="img" aria-label="A modern digital workspace with financial data and connected business technology">
+      <div className="hero-photo-topline"><span>SUNNY FINTECH / SYSTEM VIEW</span><span>01 — CONNECTED STACK</span></div>
+      <div className="hero-photo-overlay">
+       <div className="hero-photo-label"><span className="hero-photo-mark">SF</span><span>THE BROKERAGE ECOSYSTEM<small>TECHNOLOGY, CONNECTED</small></span></div>
+       <div className="hero-system-list">
+        <div><span>01</span><strong>Trading platform</strong><i>Core system</i></div>
+        <div><span>02</span><strong>CRM &amp; client journey</strong><i>Connected</i></div>
+        <div><span>03</span><strong>Liquidity &amp; bridge</strong><i>Integrated</i></div>
+        <div><span>04</span><strong>Payments &amp; operations</strong><i>Coordinated</i></div>
+       </div>
+      </div>
+      <div className="hero-photo-caption"><span>BUILT AROUND YOUR BUSINESS</span><strong>One considered technology landscape.</strong></div>
+     </div>
      <div className="hero-float-card float-card-top"><span className="float-dot"/><span><strong>Connected stack</strong><small>One coordinated roadmap</small></span></div>
      <div className="hero-float-card float-card-bottom"><span className="float-symbol">↗</span><span><strong>Designed to scale</strong><small>Built around your operations</small></span></div>
     </div>
@@ -33,6 +44,29 @@ export default function HomePage(){
    <ScrollReveal><p className="eyebrow">MORE THAN SOFTWARE</p><h2>Every part of your brokerage should work <span>as one.</span></h2></ScrollReveal>
    <ScrollReveal delay={100}><p className="intro-copy">A platform on its own is not a complete brokerage. It takes considered technology choices, well-planned integrations and clear operating responsibilities to create a business that can move forward with confidence.</p><Link className="text-link" href="/about/about-us">Get to know us <span aria-hidden="true">↗</span></Link></ScrollReveal>
   </div></section>
+
+  <section className="system-landscape section-pad">
+   <div className="container system-landscape-grid">
+    <ScrollReveal className="system-landscape-copy">
+     <p className="eyebrow">THE BROKERAGE ECOSYSTEM</p>
+     <h2>One business. <span>Many moving parts.</span></h2>
+     <p>Trading technology, client operations, liquidity, payments and corporate foundations rarely work in isolation. We help make the connections visible before they become expensive surprises.</p>
+     <div className="landscape-principles">
+      <div><span>01</span><strong>See the whole picture</strong><small>Map the systems and people around each workflow.</small></div>
+      <div><span>02</span><strong>Make dependencies clear</strong><small>Understand providers, handovers and ownership.</small></div>
+      <div><span>03</span><strong>Move with a plan</strong><small>Sequence decisions, integration and testing.</small></div>
+     </div>
+    </ScrollReveal>
+    <ScrollReveal delay={120} className="system-landscape-media">
+     <div className="landscape-photo landscape-photo-main" role="img" aria-label="Contemporary technology workspace with large windows and natural light"><span>TECHNOLOGY STRATEGY</span></div>
+     <div className="landscape-photo-stack">
+      <div className="landscape-photo landscape-photo-data" role="img" aria-label="Financial analytics displayed on a digital screen"><span>DATA &amp; CONNECTIVITY</span></div>
+      <div className="landscape-photo landscape-photo-team" role="img" aria-label="Professional team collaborating around a project"><span>PEOPLE &amp; OPERATIONS</span></div>
+     </div>
+     <div className="landscape-media-footer"><span>STRATEGY</span><i/><span>ARCHITECTURE</span><i/><span>INTEGRATION</span><i/><span>OPERATIONS</span></div>
+    </ScrollReveal>
+   </div>
+  </section>
 
   <section className="services-section section-pad" id="services"><div className="container">
    <ScrollReveal><SectionHeading eyebrow="WHAT WE DO" title="The essential technology, thoughtfully connected." description="Choose a focused service or bring the right workstreams together around your brokerage goals."/></ScrollReveal>
