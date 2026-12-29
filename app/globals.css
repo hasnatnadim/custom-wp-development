@@ -263,3 +263,25 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 /* Keyboard navigation */
 .skip-link{position:fixed;z-index:120;top:12px;left:12px;padding:12px 16px;transform:translateY(-160%);border:1px solid rgba(255,255,255,.3);border-radius:3px;background:#fff;color:var(--navy);box-shadow:0 8px 24px rgba(0,0,0,.18);font-size:12px;font-weight:800;transition:transform .18s ease}
 .skip-link:focus{transform:translateY(0);outline:3px solid var(--orange);outline-offset:3px}
+
+
+/* Photo-backed interior hero panels */
+.page-hero-visual{position:relative;isolation:isolate;overflow:hidden;min-height:390px;border:1px solid rgba(16,29,53,.1);border-radius:5px;background-color:#172b49;background-position:center;background-size:cover;box-shadow:0 22px 55px rgba(16,29,53,.1)}
+.page-hero-visual::before{position:absolute;z-index:-1;inset:0;background:linear-gradient(130deg,rgba(8,19,36,.18),rgba(8,19,36,.74)),linear-gradient(0deg,rgba(9,23,43,.34),transparent 66%);content:""}
+.page-hero-visual::after{position:absolute;top:17px;left:19px;color:rgba(255,255,255,.78);font-size:7px;font-weight:850;letter-spacing:.18em;content:"SUNNY FINTECH  /  SYSTEM VIEW"}
+.page-hero-visual--services{background-image:url("https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1400&q=84")}
+.page-hero-visual--solutions{background-image:url("https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1400&q=84")}
+.page-hero-visual--company-formation{background-image:url("https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=1400&q=84")}
+.page-hero-visual--about{background-image:url("https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1400&q=84")}
+.page-hero-visual--news-updates{background-image:url("https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1400&q=84")}
+.page-hero-visual--faqs{background-image:url("https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1400&q=84")}
+.page-hero-visual--contact-us{background-image:url("https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1400&q=84")}
+.page-hero-visual img{position:relative;z-index:1;width:78%;max-height:310px;padding:15px;border:1px solid rgba(255,255,255,.7);border-radius:4px;background:rgba(248,250,252,.91);box-shadow:0 22px 55px rgba(0,0,0,.2);object-fit:contain;backdrop-filter:blur(8px)}
+.page-hero-visual--privacy-policy,.page-hero-visual--terms-of-use{background-image:url("https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1400&q=84")}
+.form-checkbox a{color:#a9581f;font-weight:800;text-decoration:underline;text-underline-offset:3px}
+.form-checkbox a:hover{color:#753a12}
+@media(max-width:700px){
+ .page-hero-visual{min-height:255px}
+ .page-hero-visual img{width:74%;max-height:210px;padding:10px}
+ .page-hero-visual::after{top:12px;left:13px;font-size:6px}
+}
