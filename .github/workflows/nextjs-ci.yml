@@ -91,7 +91,6 @@ jobs:
 
       - name: Smoke-test all Sunny Fintech preview routes
         if: success() && github.ref == 'refs/heads/main'
-        continue-on-error: true
         env:
           PREVIEW_ORIGIN: https://sunny-fintech.vercel.app
         run: |
@@ -215,7 +214,7 @@ jobs:
               request = Request(origin + "/opengraph-image", headers={"User-Agent": "SunnyFintechPreviewSmokeTest/1.0"})
               with urlopen(request, timeout=25) as response:
                   content_type = response.headers.get("Content-Type", "")
-                  is_png = response.read(8) == b"\\x89PNG\\r\\n\\x1a\\n"
+                  is_png = response.read(8).hex() == "89504e470d0a1a0a"
                   print(f"{response.status} /opengraph-image | content-type={content_type!r} | png-signature={is_png}")
                   if response.status != 200 or "image/png" not in content_type or not is_png:
                       failed.append("/opengraph-image: expected a valid PNG response")
