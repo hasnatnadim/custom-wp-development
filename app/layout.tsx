@@ -19,12 +19,14 @@ export const metadata:Metadata={
   url:previewUrl,
   title:"Sunny Fintech | Forex Brokerage Technology & Consultancy",
   description:"Technology for the business behind every trade.",
-  siteName:"Sunny Fintech"
+  siteName:"Sunny Fintech",
+  images:[{url:"/opengraph-image",width:1200,height:630,alt:"Sunny Fintech — Forex Brokerage Technology and Consultancy"}]
  },
  twitter:{
   card:"summary_large_image",
   title:"Sunny Fintech | Forex Brokerage Technology & Consultancy",
-  description:"Technology for the business behind every trade."
+  description:"Technology for the business behind every trade.",
+  images:["/opengraph-image"]
  }
 };
 export const viewport:Viewport={width:"device-width",initialScale:1,themeColor:"#101d35"};
