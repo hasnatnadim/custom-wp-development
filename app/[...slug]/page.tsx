@@ -12,7 +12,7 @@ type RouteProps={params:Promise<{slug:string[]}>};
 export function generateStaticParams(){return getAllPageSlugs().map(slug=>({slug}));}
 export async function generateMetadata({params}:RouteProps):Promise<Metadata>{
  const {slug}=await params;const path=slug.join("/");const page=getPageContent(path);if(!page)return {};
- return {title:page.title,description:page.description,alternates:{canonical:"/"+path},openGraph:{title:page.title,description:page.description,url:"/"+path,siteName:"Sunny Fintech"}};
+ return {title:page.title,description:page.description,alternates:{canonical:"/"+path},openGraph:{title:page.title,description:page.description,url:"/"+path,siteName:"Sunny Fintech",images:[{url:"/opengraph-image",width:1200,height:630,alt:"Sunny Fintech — Forex Brokerage Technology and Consultancy"}]}};
 }
 export default async function ContentPage({params}:RouteProps){
  const {slug}=await params;const path=slug.join("/");const page=getPageContent(path);if(!page)notFound();
