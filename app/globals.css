@@ -596,3 +596,10 @@ html[data-header-condensed="true"] .site-header{right:0;left:0;border-radius:0 0
 @media(prefers-reduced-motion:reduce){
   .offering-card-media img,.solution-card-image img{transition:none}
 }
+
+
+.benefit-icon{display:grid;width:30px;height:30px;place-items:center;border:1px solid #ead7c7;border-radius:50%;background:#fff8f2;color:#a95d29;font-size:12px}
+.process-icon{display:grid;width:34px;height:34px;place-items:center;border:1px solid #e1e6ed;border-radius:5px;background:#fff;color:#b96e34;font-size:14px}
+.process-card h3{margin-top:20px}
+.contact-prompt-list div svg{flex:0 0 auto;margin-top:4px;color:#ad682e;font-size:12px}
+.eyebrow svg{margin-right:7px;font-size:10px}
