@@ -16,9 +16,10 @@ function clean(value:unknown,max:number){
   return typeof value==="string"?value.trim().replace(/\r/g,"").slice(0,max):"";
 }
 function escapeHtml(value:string){
-  return value.replace(/[&<>"']/g,char=>({
+  const entities:Record<string,string>={
     "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-  })[char]||char);
+  };
+  return value.replace(/[&<>"']/g,char=>entities[char]||char);
 }
 
 export async function POST(request:Request){
