@@ -2,7 +2,7 @@
   "name": "custom-wp-development",
   "version": "0.1.0",
   "private": true,
-  "description": "Custom WordPress development and Front-End Web Development workspace",
+  "description": "Sunny Fintech — forex brokerage technology, implementation and consultancy website",
   "engines": {
     "node": ">=22.13.0"
   },

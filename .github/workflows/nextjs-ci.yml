@@ -88,3 +88,83 @@ jobs:
 
       - name: Create production build
         run: npm run build
+
+      - name: Smoke-test live Sunny Fintech preview routes
+        if: success() && github.ref == 'refs/heads/main'
+        continue-on-error: true
+        env:
+          PREVIEW_ORIGIN: https://sunny-fintech.vercel.app
+        run: |
+          python3 - <<'PY'
+          from html.parser import HTMLParser
+          from urllib.request import Request, urlopen
+          from urllib.error import HTTPError, URLError
+
+          origin = "https://sunny-fintech.vercel.app"
+          routes = [
+              "/", "/about/about-us", "/about/why-choose-us",
+              "/services", "/services/trading-platform-setup",
+              "/solutions", "/solutions/turnkey-brokerage-launch",
+              "/company-formation", "/company-formation/company-incorporation",
+              "/news-updates", "/faqs", "/contact-us",
+              "/sitemap.xml", "/robots.txt",
+          ]
+
+          class PageParser(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.title = False
+                  self.h1 = False
+                  self.current = None
+                  self.title_text = []
+                  self.h1_text = []
+                  self.nav_links = 0
+                  self.image_count = 0
+                  self.images_without_alt = 0
+              def handle_starttag(self, tag, attrs):
+                  attrs = dict(attrs)
+                  if tag == "title":
+                      self.title = True
+                  if tag == "h1":
+                      self.h1 = True
+                  if tag == "a" and attrs.get("href", "").startswith("/"):
+                      self.nav_links += 1
+                  if tag == "img":
+                      self.image_count += 1
+                      if not attrs.get("alt"):
+                          self.images_without_alt += 1
+              def handle_endtag(self, tag):
+                  if tag == "title":
+                      self.title = False
+                  if tag == "h1":
+                      self.h1 = False
+              def handle_data(self, data):
+                  if self.title:
+                      self.title_text.append(data.strip())
+                  if self.h1:
+                      self.h1_text.append(data.strip())
+
+          failed = []
+          for route in routes:
+              url = origin + route
+              try:
+                  request = Request(url, headers={"User-Agent": "SunnyFintechPreviewSmokeTest/1.0"})
+                  with urlopen(request, timeout=25) as response:
+                      body = response.read(2_500_000).decode("utf-8", "replace")
+                      parser = PageParser()
+                      if route not in ("/sitemap.xml", "/robots.txt"):
+                          parser.feed(body)
+                      status = response.status
+                      title = " ".join(parser.title_text).strip()[:90]
+                      heading = " ".join(parser.h1_text).strip()[:90]
+                      print(f"{status} {route} | title={title!r} | h1={heading!r} | nav-links={parser.nav_links} | images={parser.image_count} | images-without-alt={parser.images_without_alt}")
+                      if status != 200:
+                          failed.append(route)
+              except (HTTPError, URLError, TimeoutError, OSError) as error:
+                  print(f"ERROR {route} | {error}")
+                  failed.append(route)
+
+          print(f"\nChecked {len(routes)} preview URLs; {len(failed)} failed.")
+          if failed:
+              print("Failed routes: " + ", ".join(failed))
+          PY

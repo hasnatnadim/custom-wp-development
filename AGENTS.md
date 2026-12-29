@@ -1,4 +1,4 @@
-# Repository Instructions — Forex Broker Technology
+# Repository Instructions — Sunny Fintech
 
 ## Working model
 - The parent GitHub repository is the single source of truth.

@@ -1,8 +1,8 @@
-# Forex Broker Technology
+# Sunny Fintech
 
 **Technology for the business behind every trade.**
 
-A multi-page FinTech consultancy website for brokerage technology, implementation planning and business setup coordination. The application runs from the root of this repository.
+The canonical preview is https://sunny-fintech.vercel.app/. A multi-page FinTech consultancy website for forex brokerage technology, implementation planning and business setup coordination. The application runs from the root of this repository.
 
 ## Application
 
@@ -41,7 +41,7 @@ The Contact Us page currently provides a browser-side consultation brief builder
 
 ## Important business scope notes
 
-Service content is an editable website draft based on broad brokerage-technology categories. The public `forexbrokertech.biz` reference site could not be independently retrieved during content research, so this copy should be checked against the business's approved service catalogue before launch.
+Service content is an editable website draft based on broad brokerage-technology categories. The public `sunny-fintech.vercel.app` reference site is the current canonical preview domain. Service copy remains an editable draft and should be checked against the owner's approved service catalogue before launch.
 
 Company formation, licensing, tax, regulatory, banking and payment-provider decisions are jurisdiction- and provider-specific. This website describes project coordination only, not legal, tax, regulatory or investment advice. No licence, bank account, PSP approval or other third-party outcome is promised.
 
