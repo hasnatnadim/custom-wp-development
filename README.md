@@ -45,6 +45,10 @@ The Contact Us form now posts to `/api/contact` and sends an enquiry email throu
 
 Add the variables to the Vercel project for **Production** and **Preview**, then redeploy. The endpoint validates fields, bounds input sizes, checks the required consent flag, uses a hidden honeypot field, escapes HTML email content and returns an explicit setup error when mail credentials are missing. It does not persist enquiry data in a database or claim that an email was sent when the provider is not configured. Add a durable rate-limit or CAPTCHA service before a high-volume public launch, and publish a privacy notice approved by the business owner.
 
+## Legal-page status
+
+The website now includes provisional `/privacy-policy` and `/terms-of-use` pages. They describe the current form flow, the absence of website-side database storage, the configured Resend email delivery path, the informational nature of the consultancy site and the limits of third-party outcomes. These pages contain explicit placeholders for the legal operator, privacy contact, retention schedule, effective date and governing law. They are **drafts, not approved legal advice**; complete the placeholders and have qualified counsel review them against the actual business, contracts and jurisdictions before public launch.
+
 ## Image sources
 
 The new photographic panels use images served by the Unsplash CDN. The Unsplash License permits free commercial and non-commercial use; attribution is appreciated. The website links to Unsplash in its project documentation.
