@@ -20,7 +20,7 @@ export default async function ContentPage({params}:RouteProps){
  const isCategory=path==="services"||path==="solutions"||path==="company-formation";
  const offerList=activeGroup==="services"?services:activeGroup==="solutions"?solutions:companyFormation;
  const basePath=(activeGroup==="services"||activeGroup==="solutions"||activeGroup==="company-formation")?"/"+activeGroup:"";
- return <main className="interior-page">
+ return <main id="main-content" className="interior-page">
   <section className="page-hero"><div className="container page-hero-grid"><div className="page-hero-copy">
    <div className="breadcrumbs"><Link href="/">Home</Link><span>/</span><span>{page.eyebrow}</span></div>
    <p className="eyebrow">{page.eyebrow}</p><h1>{page.title}</h1><p className="page-hero-description">{page.description}</p>
